@@ -79,6 +79,58 @@ body:after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;o
     #experience .record{background:#fdfbf8;transition:box-shadow .5s;position:sticky;top:calc(120px + var(--i,0) * 16px);transform-origin:50% 0;will-change:transform}
   }
 }
+
+/* Project case-study pages. */
+.back{display:inline-flex;align-items:center;gap:8px;margin-top:44px;font-size:15px;font-weight:550;color:var(--text)}
+.back:hover{color:#b84f00}
+.case-hero{padding:38px 0 70px}
+.case-hero h1{font-size:96px;line-height:.95;letter-spacing:-.035em;margin:26px 0 34px}
+.case-hero h1 em{display:block}
+.case-lead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:end}
+.case-question{font:italic 30px/1.25 var(--serif);color:var(--ink);max-width:620px}
+.case-summary{color:var(--muted);font-size:17px;line-height:1.6}
+.case-facts{display:flex;flex-wrap:wrap;gap:28px;margin:34px 0 0;padding:22px 0 0;border-top:1px solid var(--rule)}
+.case-facts dt{font-size:12px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.case-facts dd{margin:4px 0 0;font:italic 22px var(--serif)}
+.case .stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.case .metric{font-size:84px}
+.case-pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.case-pages article{padding:30px;display:flex;flex-direction:column;gap:14px}
+.case-pages h3{font-size:28px;line-height:1.1}
+.case-pages p{color:var(--muted);line-height:1.6}
+.gallery{display:grid;gap:28px}
+.gallery figure{margin:0;padding:18px;overflow:hidden}
+.gallery a{display:block;border-radius:10px;overflow:hidden;cursor:zoom-in}
+.gallery img{width:100%;height:auto}
+.gallery figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.tags{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.tags h3{font-size:30px;margin-bottom:20px}
+.case-next{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:70px}
+.case-next a{padding:30px;display:flex;flex-direction:column;gap:10px;min-height:170px;justify-content:space-between}
+.case-next a:last-child{text-align:right;align-items:end}
+.case-next span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.case-next strong{font:400 34px/1.05 var(--serif)}
+.case-next strong em{display:block}
+.project h3 a:after{content:"";position:absolute;inset:0;border-radius:17px}
+.project{position:relative}
+.project .round{position:relative;z-index:1}
+@media (prefers-reduced-motion:no-preference){
+  .gallery img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .gallery a:hover img{transform:scale(1.02)}
+  .case-next a:hover{translate:0 -4px;border-color:rgba(255,130,0,.4)}
+  .case-next a:hover strong{color:#b84f00}
+}
+@media(max-width:700px){
+  .back{margin-top:20px}
+  .case-hero{padding:24px 0 40px}
+  .case-hero h1{font-size:44px;margin:16px 0 24px}
+  .case-lead{grid-template-columns:1fr;gap:20px}
+  .case-question{font-size:24px}
+  .case .metric{font-size:46px}
+  .gallery figure{padding:10px}
+  .tags,.case-next{grid-template-columns:1fr}
+  .case-next a:last-child{text-align:left;align-items:start}
+}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("js")</script>
 </head>
@@ -150,27 +202,27 @@ body:after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;o
     <div class="stack">
       <article class="card project">
         <span class="number">01</span>
-        <div class="project-copy"><h3>Reviews &amp; Ratings<em>Product Analytics</em></h3><p class="project-description">Which brands customers recommend, and which quietly lose them. An electronics products rating and reviews dashboard with drill-through pages and report navigation.</p><p class="project-meta"><span>Power BI</span><span>Drill-through</span><span>Review Analytics</span></p></div>
-        <img src="projects/reviews.jpg" alt="Electronics products rating and reviews dashboard in Power BI" class="project-cover" loading="lazy">
-        <button class="round project-preview" type="button" aria-label="Preview Reviews & Ratings">↗</button>
+        <div class="project-copy"><h3><a href="projects/reviews-ratings/">Reviews &amp; Ratings<em>Product Analytics</em></a></h3><p class="project-description">Which brands customers recommend, and which quietly lose them. An electronics products rating and reviews dashboard with drill-through pages and report navigation.</p><p class="project-meta"><span>Power BI</span><span>Drill-through</span><span>Review Analytics</span></p></div>
+        <img src="projects/products-survey-1.jpg" alt="Electronics products rating and reviews dashboard in Power BI" class="project-cover" loading="lazy">
+        <a class="round" href="projects/reviews-ratings/" aria-label="Open the Reviews & Ratings case study">↗</a>
       </article>
       <article class="card project">
         <span class="number">02</span>
-        <div class="project-copy"><h3>Target Store<em>Sales Analytics</em></h3><p class="project-description">Where the sales actually come from, by country, category and rep. Retail sales modeled in SQL Server with DAX measures and a decomposition tree in Power BI.</p><p class="project-meta"><span>Power BI</span><span>SQL Server</span><span>DAX</span></p></div>
-        <img src="projects/sales.jpg" alt="Target Store sales analytics dashboard in Power BI" class="project-cover" loading="lazy">
-        <button class="round project-preview" type="button" aria-label="Preview Target Store">↗</button>
+        <div class="project-copy"><h3><a href="projects/target-store-sales/">Target Store<em>Sales Analytics</em></a></h3><p class="project-description">Where the sales actually come from, by country, category and rep. Retail sales modeled in SQL Server with DAX measures and a decomposition tree in Power BI.</p><p class="project-meta"><span>Power BI</span><span>SQL Server</span><span>DAX</span></p></div>
+        <img src="projects/sales-1.jpg" alt="Target Store sales analytics dashboard in Power BI" class="project-cover" loading="lazy">
+        <a class="round" href="projects/target-store-sales/" aria-label="Open the Target Store case study">↗</a>
       </article>
       <article class="card project">
         <span class="number">03</span>
-        <div class="project-copy"><h3>Call Centre<em>Operations Analytics</em></h3><p class="project-description">Why customers call, and which agents resolve it first time. A Tableau dashboard with parameters and reference lines for support performance.</p><p class="project-meta"><span>Tableau</span><span>Parameters</span><span>Operations</span></p></div>
-        <img src="projects/call-centre.png" alt="Call centre dashboard in Tableau" class="project-cover" loading="lazy">
-        <button class="round project-preview" type="button" aria-label="Preview Call Centre">↗</button>
+        <div class="project-copy"><h3><a href="projects/call-centre/">Call Centre<em>Operations Analytics</em></a></h3><p class="project-description">Why customers call, and which agents resolve it first time. A Tableau dashboard with parameters and reference lines for support performance.</p><p class="project-meta"><span>Tableau</span><span>Parameters</span><span>Operations</span></p></div>
+        <img src="projects/call-center.png" alt="Call centre dashboard in Tableau" class="project-cover" loading="lazy">
+        <a class="round" href="projects/call-centre/" aria-label="Open the Call Centre case study">↗</a>
       </article>
       <article class="card project">
         <span class="number">04</span>
-        <div class="project-copy"><h3>E-learning<em>Customer Engagement</em></h3><p class="project-description">Where students drop off before they finish. SQL and Tableau analysis of engagement with LOD calculations and cohort retention.</p><p class="project-meta"><span>Tableau</span><span>SQL</span><span>Cohort Retention</span></p></div>
-        <img src="projects/engagement.png" alt="E-learning customer engagement analysis in Tableau" class="project-cover" loading="lazy">
-        <button class="round project-preview" type="button" aria-label="Preview E-learning">↗</button>
+        <div class="project-copy"><h3><a href="projects/elearning-engagement/">E-learning<em>Customer Engagement</em></a></h3><p class="project-description">Where students drop off before they finish. SQL and Tableau analysis of engagement with LOD calculations and cohort retention.</p><p class="project-meta"><span>Tableau</span><span>SQL</span><span>Cohort Retention</span></p></div>
+        <img src="projects/customer-engagement-1.png" alt="E-learning customer engagement analysis in Tableau" class="project-cover" loading="lazy">
+        <a class="round" href="projects/elearning-engagement/" aria-label="Open the E-learning case study">↗</a>
       </article>
     </div>
   </section>
@@ -525,7 +577,7 @@ $('.contact-form').addEventListener('submit', function(e){
   document.documentElement.classList.add('js');
 
   // Fade-up reveal, staggered within each group.
-  const groups = ['.heading', '.stats > div', '#work .project', '#education .record', '.skill-line', '.review', '.faqs', '.info', '.contact-form'];
+  const groups = ['.heading', '.stats > div', '#work .project', '#education .record', '.skill-line', '.review', '.faqs', '.info', '.contact-form', '.case-pages article', '.gallery figure', '.tags > div', '.case-next a'];
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     const el = e.target; el.classList.add('in'); io.unobserve(el);
@@ -539,17 +591,19 @@ $('.contact-form').addEventListener('submit', function(e){
   const ease = t => 1 - Math.pow(2, -10 * t);
   document.querySelectorAll('.metric').forEach(m => {
     const node = m.firstChild;
-    const match = node && node.nodeType === 3 && node.textContent.match(/^(\d+)(.*)$/);
+    const match = node && node.nodeType === 3 && node.textContent.match(/^(\D*)([\d,]*\.?\d+)(.*)$/);
     if (!match) return;
-    const end = +match[1], suffix = match[2];
-    node.textContent = '0' + suffix;
+    const [, prefix, raw, suffix] = match;
+    const end = +raw.replace(/,/g, ''), places = (raw.split('.')[1] || '').length, commas = raw.includes(',');
+    const fmt = v => prefix + (commas ? v.toLocaleString('en-US', { minimumFractionDigits: places, maximumFractionDigits: places }) : v.toFixed(places)) + suffix;
+    node.textContent = fmt(0);
     const run = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       run.disconnect();
       const t0 = performance.now(), dur = 1800;
       const tick = now => {
         const p = Math.min(1, (now - t0) / dur);
-        node.textContent = Math.round(end * ease(p)) + suffix;
+        node.textContent = p < 1 ? fmt(end * ease(p)) : prefix + raw + suffix;
         if (p < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
