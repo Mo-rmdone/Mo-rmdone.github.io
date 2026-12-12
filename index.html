@@ -190,6 +190,19 @@ body:after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;o
 .cert-tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
 .cert-tags .cert-type{margin-top:0}
 .cert-type.ms{border-color:rgba(16,24,32,.25);color:var(--ink)}
+
+/* Tools & stack pills on project pages. */
+.stack-tools{margin-top:46px}
+.stack-tools ul{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.stack-tools li{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:11px 24px 11px 16px;font-size:17px;color:var(--ink);box-shadow:0 8px 20px -16px rgba(90,50,10,.35)}
+.stack-tools img{width:26px;height:26px}
+@media (prefers-reduced-motion:no-preference){.stack-tools li{transition:translate .35s cubic-bezier(.2,.8,.2,1),border-color .3s}.stack-tools li:hover{translate:0 -3px;border-color:rgba(255,130,0,.45)}}
+
+/* The role badge is not a button: keep it unchanged on hover. */
+.pill.role:hover{background:linear-gradient(170deg,#1f2833,#101820);color:#fff}
+
+/* White arrows on orange circles. */
+.project:hover .round,.tile:hover .round,.faqs details[open] .round{color:#fff}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("js")</script>
 </head>
