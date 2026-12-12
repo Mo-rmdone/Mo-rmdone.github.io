@@ -254,3 +254,4 @@ h1 em,h2 em,.logo em,.case-next strong em,.tile h2 em{color:#c65f00}
 /* Text selection: soft peach, not solid orange or black. */
 ::selection{background:#ffe2c6;color:#101820}
 @media(max-width:440px){.logo{font-size:16px;letter-spacing:-.02em}}
+.case-live{margin:28px 0 0}
