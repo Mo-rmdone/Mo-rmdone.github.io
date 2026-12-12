@@ -160,6 +160,33 @@ body:after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;o
 }
 @media(max-width:700px){.all-grid{grid-template-columns:1fr}.tile h2{font-size:30px}.tile .round{top:26px;right:26px}}
 #all-title em{display:inline}
+
+/* Glassy navigation that stays with you while scrolling. */
+.topbar{position:sticky;top:14px;z-index:40;background:rgba(253,252,251,.55);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.65);transition:box-shadow .4s,background .4s}
+.topbar.scrolled{background:rgba(253,252,251,.74);box-shadow:0 18px 40px -18px rgba(90,50,10,.3),inset 1px 1px 3px #fff}
+.block{scroll-margin-top:112px}
+@media(max-width:700px){.topbar{top:8px;margin-top:8px;padding:8px 8px 8px 18px;min-height:58px;border-radius:40px;background:rgba(253,252,251,.72);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}.block{scroll-margin-top:84px}}
+
+/* Experience as bullet points. */
+.record{grid-template-columns:170px minmax(200px,.8fr) minmax(320px,1.8fr);padding:40px}
+.record-copy{gap:28px;color:var(--text)}
+.points{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.points li{position:relative;padding-left:22px;line-height:1.55}
+.points li:before{content:"";position:absolute;left:0;top:.75em;width:10px;height:2px;border-radius:2px;background:#ff8200}
+.points b{color:var(--ink);font-weight:600}
+@media(max-width:1000px){.record{grid-template-columns:125px minmax(150px,.8fr) minmax(220px,1.6fr);padding:28px}}
+@media(max-width:700px){.record{grid-template-columns:1fr;padding:24px}}
+
+/* Certifications: the certificate name leads, issuer logo beside the issuer. */
+.cert{justify-content:flex-start;gap:16px;min-height:300px;background:#fdfcfb}
+.cert-top{display:flex;align-items:center;gap:12px;font-size:14px}
+.cert-top span{display:block;font-size:13px;color:var(--muted)}
+.cert-logo{width:48px;height:48px;flex:none;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--rule);padding:6px}
+.cert h3{font:400 28px/1.12 var(--serif);letter-spacing:-.015em;margin-top:10px;color:var(--ink)}
+.cert p{color:var(--muted);font-size:15px;line-height:1.55}
+.cert-type{margin-top:auto;align-self:flex-start;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,130,0,.45);color:#b84f00;border-radius:999px;padding:6px 11px}
+@media (prefers-reduced-motion:no-preference){.cert{transition:translate .4s cubic-bezier(.2,.8,.2,1),border-color .3s}.cert:hover{translate:0 -4px;border-color:rgba(255,130,0,.45)}}
+@media(max-width:700px){.cert h3{font-size:24px}.cert{min-height:250px}}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("js")</script>
 </head>
@@ -213,15 +240,15 @@ body:after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;o
     <div class="stack">
   <article class="card record"><time>Feb 2025 – Jun 2026</time>
     <h3>Data Analyst<em>at Muhimma Digital Platform Co.</em></h3>
-    <div class="record-copy"><p>Owned survey research dashboards end to end (around 1,000 responses each), built review and social media analytics on 1M+ rows of semi-structured text, and extended an RFM customer analytics product on 10M+ rows with trend pages, period-over-period KPIs and incremental refresh. Built Dataflows on Azure Data Lake Storage Gen2, bilingual Arabic/English semantic models, Row-Level Security and scheduled refresh, while managing several client products in parallel.</p><ul class="chips"><li>Power BI</li><li>Azure ADLS Gen2</li><li>RFM</li><li>Survey Research</li><li>Remote – Riyadh</li></ul></div>
+    <div class="record-copy"><ul class="points"><li>Owned survey research dashboards end to end, around <b>1,000 responses</b> each.</li><li>Built review and social media analytics on <b>1M+ rows</b> of semi-structured text.</li><li>Extended an RFM customer analytics product on <b>10M+ rows</b> with trend pages, period-over-period KPIs and incremental refresh.</li><li>Built Dataflows on Azure Data Lake Storage Gen2, bilingual Arabic/English semantic models, Row-Level Security and scheduled refresh.</li><li>Managed several client analytics products in parallel.</li></ul><ul class="chips"><li>Power BI</li><li>Azure ADLS Gen2</li><li>RFM</li><li>Survey Research</li><li>Remote – Riyadh</li></ul></div>
   </article>
   <article class="card record"><time>Jan 2024 – Oct 2024</time>
     <h3>Market Researcher<em>at Multiples Startup Advisory</em></h3>
-    <div class="record-copy"><p>Supported fintech and edtech startups through fundraising preparation. Collected and analyzed data on VC activity, funding rounds and M&amp;A transactions, and produced competitive landscape maps and sector analyses for founders and investors.</p><ul class="chips"><li>Market Research</li><li>Fintech</li><li>Edtech</li><li>Cairo</li></ul></div>
+    <div class="record-copy"><ul class="points"><li>Supported fintech and edtech startups through fundraising preparation.</li><li>Collected and analyzed data on VC activity, funding rounds and M&amp;A transactions.</li><li>Produced competitive landscape maps and sector analyses for founders and investors.</li></ul><ul class="chips"><li>Market Research</li><li>Fintech</li><li>Edtech</li><li>Cairo</li></ul></div>
   </article>
   <article class="card record"><time>May 2024 – Sep 2024</time>
     <h3>BI Developer Trainee<em>at Information Technology Institute (ITI)</em></h3>
-    <div class="record-copy"><p>Team project: an examination and scoring system. Wrote the SQL queries, modeled the exam data and built Power BI dashboards for score distribution and performance trends.</p><ul class="chips"><li>SQL Server</li><li>Data Modeling</li><li>Power BI</li></ul></div>
+    <div class="record-copy"><ul class="points"><li>Team project: an examination and scoring system.</li><li>Wrote the SQL queries and modeled the exam data.</li><li>Built Power BI dashboards for score distribution and performance trends.</li></ul><ul class="chips"><li>SQL Server</li><li>Data Modeling</li><li>Power BI</li></ul></div>
   </article>
     </div>
   </section>
@@ -301,13 +328,13 @@ body:after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;o
   <section class="block" id="certifications">
     <header class="heading"><div><div class="kicker">Certifications</div><h2>Always <em>learning,</em><br>and finishing what I start.</h2></div><p class="aside"><strong>7 certifications</strong>from DataCamp, Maven,<br> Anthropic and more.</p></header>
     <div class="review-track" tabindex="0" aria-label="Certifications. Scroll horizontally for more.">
-      <article class="card review"><blockquote>Data Engineer in Python, a 42-hour career track covering pipelines, ETL and data modeling.</blockquote><div class="review-person"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48Y2lyY2xlIGN4PSIyMi41IiBjeT0iMjIuNSIgcj0iMjIuNSIgZmlsbD0iIzA1MTkyRCIvPjx0ZXh0IHg9IjIyLjUiIHk9IjI4IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkRDPC90ZXh0Pjwvc3ZnPg==" alt=""><div><strong>DataCamp</strong><span>May 2026 · Career Track</span></div></div></article>
-      <article class="card review"><blockquote>Claude 101, working with Claude for analysis and repeatable workflows.</blockquote><div class="review-person"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48Y2lyY2xlIGN4PSIyMi41IiBjeT0iMjIuNSIgcj0iMjIuNSIgZmlsbD0iI0Q5Nzc1NyIvPjx0ZXh0IHg9IjIyLjUiIHk9IjI4IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkE8L3RleHQ+PC9zdmc+" alt=""><div><strong>Anthropic</strong><span>Apr 2026</span></div></div></article>
-      <article class="card review"><blockquote>Data Analyst in Power BI, a 50-hour career track on modeling, DAX and report design.</blockquote><div class="review-person"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48Y2lyY2xlIGN4PSIyMi41IiBjeT0iMjIuNSIgcj0iMjIuNSIgZmlsbD0iIzA1MTkyRCIvPjx0ZXh0IHg9IjIyLjUiIHk9IjI4IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkRDPC90ZXh0Pjwvc3ZnPg==" alt=""><div><strong>DataCamp</strong><span>Jun 2025 · Career Track</span></div></div></article>
-      <article class="card review"><blockquote>Business Intelligence Analyst path, 85 hours across Excel, SQL, Power BI and Tableau.</blockquote><div class="review-person"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48Y2lyY2xlIGN4PSIyMi41IiBjeT0iMjIuNSIgcj0iMjIuNSIgZmlsbD0iIzFlOGE4YSIvPjx0ZXh0IHg9IjIyLjUiIHk9IjI4IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk1BPC90ZXh0Pjwvc3ZnPg==" alt=""><div><strong>Maven Analytics</strong><span>Oct 2024 · Learning Path</span></div></div></article>
-      <article class="card review"><blockquote>Customer Engagement Analysis with SQL and Tableau.</blockquote><div class="review-person"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48Y2lyY2xlIGN4PSIyMi41IiBjeT0iMjIuNSIgcj0iMjIuNSIgZmlsbD0iIzJiM2E2NyIvPjx0ZXh0IHg9IjIyLjUiIHk9IjI4IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjM2NTwvdGV4dD48L3N2Zz4=" alt=""><div><strong>365 Data Science</strong><span>Nov 2023</span></div></div></article>
-      <article class="card review"><blockquote>Database Fundamentals.</blockquote><div class="review-person"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48Y2lyY2xlIGN4PSIyMi41IiBjeT0iMjIuNSIgcj0iMjIuNSIgZmlsbD0iI2EwMWQyNiIvPjx0ZXh0IHg9IjIyLjUiIHk9IjI4IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklUSTwvdGV4dD48L3N2Zz4=" alt=""><div><strong>ITI Platform</strong><span>Aug 2023</span></div></div></article>
-      <article class="card review"><blockquote>Financial Modeling &amp; Valuation Analyst (FMVA®).</blockquote><div class="review-person"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSIgdmlld0JveD0iMCAwIDQ1IDQ1Ij48Y2lyY2xlIGN4PSIyMi41IiBjeT0iMjIuNSIgcj0iMjIuNSIgZmlsbD0iIzFiNGY4YSIvPjx0ZXh0IHg9IjIyLjUiIHk9IjI4IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNGSTwvdGV4dD48L3N2Zz4=" alt=""><div><strong>Corporate Finance Institute</strong><span>Nov 2022</span></div></div></article>
+      <article class="card review cert"><div class="cert-top"><img src="certs/datacamp.ico" alt="DataCamp logo" class="cert-logo" width="48" height="48" loading="lazy"><div><strong>DataCamp</strong><span>May 2026</span></div></div><h3>Data Engineer in Python</h3><p>42-hour career track covering pipelines, ETL and data modeling.</p><span class="cert-type">Career Track</span></article>
+      <article class="card review cert"><div class="cert-top"><img src="certs/anthropic.png" alt="Anthropic logo" class="cert-logo" width="48" height="48" loading="lazy"><div><strong>Anthropic</strong><span>Apr 2026</span></div></div><h3>Claude 101</h3><p>Working with Claude for analysis and repeatable workflows.</p></article>
+      <article class="card review cert"><div class="cert-top"><img src="certs/datacamp.ico" alt="DataCamp logo" class="cert-logo" width="48" height="48" loading="lazy"><div><strong>DataCamp</strong><span>Jun 2025</span></div></div><h3>Data Analyst in Power BI</h3><p>50-hour career track on modeling, DAX and report design.</p><span class="cert-type">Career Track</span></article>
+      <article class="card review cert"><div class="cert-top"><img src="certs/maven.png" alt="Maven Analytics logo" class="cert-logo" width="48" height="48" loading="lazy"><div><strong>Maven Analytics</strong><span>Oct 2024</span></div></div><h3>Business Intelligence Analyst</h3><p>85-hour path across Excel, SQL, Power BI and Tableau.</p><span class="cert-type">Learning Path</span></article>
+      <article class="card review cert"><div class="cert-top"><img src="certs/365.png" alt="365 Data Science logo" class="cert-logo" width="48" height="48" loading="lazy"><div><strong>365 Data Science</strong><span>Nov 2023</span></div></div><h3>Customer Engagement Analysis with SQL and Tableau</h3></article>
+      <article class="card review cert"><div class="cert-top"><img src="certs/iti.ico" alt="ITI Platform logo" class="cert-logo" width="48" height="48" loading="lazy"><div><strong>ITI Platform</strong><span>Aug 2023</span></div></div><h3>Database Fundamentals</h3></article>
+      <article class="card review cert"><div class="cert-top"><img src="certs/cfi.png" alt="Corporate Finance Institute logo" class="cert-logo" width="48" height="48" loading="lazy"><div><strong>Corporate Finance Institute</strong><span>Nov 2022</span></div></div><h3>Financial Modeling &amp; Valuation Analyst (FMVA®)</h3></article>
     </div>
     <div class="review-dots" aria-label="Show certifications"></div>
   </section>
@@ -649,6 +676,10 @@ $('.contact-form').addEventListener('submit', function(e){
   const update = () => {
     queued = false;
     cards.forEach((c, i) => {
+      // Stick only where the whole card fits under the nav, so no text is ever hidden.
+      const room = innerHeight - c.offsetHeight - 24, want = 110 + i * 16;
+      c.style.position = wide.matches && room >= 96 ? '' : 'relative';
+      c.style.top = wide.matches ? Math.max(96, Math.min(want, room)) + 'px' : '';
       const next = cards[i + 1];
       if (!wide.matches || !next) { c.style.transform = ''; c.style.filter = ''; return; }
       const a = c.getBoundingClientRect(), b = next.getBoundingClientRect();
@@ -661,6 +692,13 @@ $('.contact-form').addEventListener('submit', function(e){
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', queue);
   update();
+})();
+// Nav gets a stronger glass once the page scrolls (runs even with reduced motion: it is not an animation).
+(() => {
+  const bar = document.querySelector('.topbar');
+  if (!bar) return;
+  const set = () => bar.classList.toggle('scrolled', scrollY > 24);
+  addEventListener('scroll', set, { passive: true }); set();
 })();
 </script>
 </body>

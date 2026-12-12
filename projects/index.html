@@ -146,6 +146,10 @@ document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('clic
   const update = () => {
     queued = false;
     cards.forEach((c, i) => {
+      // Stick only where the whole card fits under the nav, so no text is ever hidden.
+      const room = innerHeight - c.offsetHeight - 24, want = 110 + i * 16;
+      c.style.position = wide.matches && room >= 96 ? '' : 'relative';
+      c.style.top = wide.matches ? Math.max(96, Math.min(want, room)) + 'px' : '';
       const next = cards[i + 1];
       if (!wide.matches || !next) { c.style.transform = ''; c.style.filter = ''; return; }
       const a = c.getBoundingClientRect(), b = next.getBoundingClientRect();
@@ -158,6 +162,13 @@ document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('clic
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', queue);
   update();
+})();
+// Nav gets a stronger glass once the page scrolls (runs even with reduced motion: it is not an animation).
+(() => {
+  const bar = document.querySelector('.topbar');
+  if (!bar) return;
+  const set = () => bar.classList.toggle('scrolled', scrollY > 24);
+  addEventListener('scroll', set, { passive: true }); set();
 })();
 </script>
 </body>
