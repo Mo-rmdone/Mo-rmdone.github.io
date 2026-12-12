@@ -147,6 +147,19 @@ t.addEventListener('click',()=>{const o=nav.classList.toggle('open');t.setAttrib
     el.insertAdjacentHTML('afterbegin', '<span class="roll-bg" aria-hidden="true"></span>');
     el.classList.add('roll');
   });
+  document.querySelectorAll('.filters button').forEach(el => {
+    const count = el.querySelector('.count');
+    const label = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
+    if (!label) return;
+    el.setAttribute('aria-label', count ? label + ' (' + count.textContent + ')' : label);
+    [...el.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); });
+    const text = document.createElement('span');
+    text.className = 'roll-text'; text.setAttribute('aria-hidden', 'true'); text.textContent = label; split(text);
+    el.prepend(text);
+    if (count) count.setAttribute('aria-hidden', 'true');
+    el.insertAdjacentHTML('afterbegin', '<span class="roll-bg" aria-hidden="true"></span>');
+    el.classList.add('roll');
+  });
 })();
 </script>
 </body>

@@ -28,7 +28,7 @@
     <div class="kicker">Projects</div>
     <h1 id="all-title">All projects <em>(10)</em></h1>
     <div class="case-lead"><p class="case-question">Every dashboard starts from a business question.</p><p class="case-summary">10 dashboards in Power BI and Tableau, built on public datasets. Open any of them for the full set of screenshots and what each page answers.</p></div>
-    <div class="filters" role="group" aria-label="Filter by tool"><button type="button" aria-pressed="true" data-tool="">All <span>10</span></button><button type="button" aria-pressed="false" data-tool="Power BI">Power BI <span>5</span></button><button type="button" aria-pressed="false" data-tool="Tableau">Tableau <span>5</span></button></div>
+    <div class="filters" role="group" aria-label="Filter by tool"><button type="button" aria-pressed="true" data-tool="">All <span class="count">10</span></button><button type="button" aria-pressed="false" data-tool="Power BI">Power BI <span class="count">5</span></button><button type="button" aria-pressed="false" data-tool="Tableau">Tableau <span class="count">5</span></button></div>
   </section>
   <section class="all-grid" aria-label="Projects">
     <article class="card tile" data-tool="Power BI">
@@ -186,6 +186,19 @@ document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('clic
     const text = document.createElement('span');
     text.className = 'roll-text'; text.setAttribute('aria-hidden', 'true'); text.textContent = label; split(text);
     if (arrow) { arrow.insertAdjacentElement('beforebegin', text); arrow.outerHTML = arrowSvg; } else el.append(text);
+    el.insertAdjacentHTML('afterbegin', '<span class="roll-bg" aria-hidden="true"></span>');
+    el.classList.add('roll');
+  });
+  document.querySelectorAll('.filters button').forEach(el => {
+    const count = el.querySelector('.count');
+    const label = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
+    if (!label) return;
+    el.setAttribute('aria-label', count ? label + ' (' + count.textContent + ')' : label);
+    [...el.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); });
+    const text = document.createElement('span');
+    text.className = 'roll-text'; text.setAttribute('aria-hidden', 'true'); text.textContent = label; split(text);
+    el.prepend(text);
+    if (count) count.setAttribute('aria-hidden', 'true');
     el.insertAdjacentHTML('afterbegin', '<span class="roll-bg" aria-hidden="true"></span>');
     el.classList.add('roll');
   });
