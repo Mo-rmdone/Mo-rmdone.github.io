@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spotify: Music Analytics | Muhammad Ramadan</title>
+<meta name="description" content="A dark Spotify-themed dashboard exploring track streaming data and audio features, filterable by date, artist, track and year.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23ff8200%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Georgia%22 font-size=%2216%22 fill=%22%23101820%22 text-anchor=%22middle%22%3EMR%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header class="topbar">
+  <a class="logo" href="../../">Muhammad <em>Ramadan</em></a>
+  <nav id="site-nav" aria-label="Main navigation">
+    <a href="../../#home">Home</a><a href="../../#experience">Experience</a><a href="../../projects/" class="current">Work</a><a href="../../#skills">Skills</a><a href="../../#contact">Contact</a>
+  </nav>
+  <div class="top-actions">
+    <a class="pill cv" href="../../Muhammad_Ramadan_CV.pdf" download="Muhammad_Ramadan_CV.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></svg> Download CV</a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 7h20M2 18h30M12 29h20"/></svg></button>
+  </div>
+</header>
+<main class="wrap case" id="top">
+
+  <a class="back" href="../"><span aria-hidden="true">←</span> All projects</a>
+  <section class="case-hero" aria-labelledby="case-title">
+    <div class="kicker">Music / Streaming Analytics</div>
+    <h1 id="case-title">Spotify <em>Music Analytics</em></h1>
+    <div class="case-lead"><p class="case-question">What the top-streamed tracks have in common.</p><p class="case-summary">A dark Spotify-themed dashboard exploring track streaming data and audio features, filterable by date, artist, track and year.</p></div>
+    <dl class="case-facts"><div><dt>Tool</dt><dd>Power BI</dd></div><div><dt>Report page</dt><dd>1</dd></div><div><dt>Data</dt><dd>Public dataset</dd></div></dl>
+  </section>
+  <section class="block numbers" aria-label="Headline figures">
+    <div class="stats"><div><div class="metric">514M</div><p>Avg streams per year</p></div><div><div class="metric">64%</div><p>Energy</p></div><div><div class="metric">6</div><p>Audio features</p></div></div>
+  </section>
+  <section class="block">
+    <header class="heading"><div><div class="kicker">Inside the report</div><h2>What each part <em>answers</em></h2></div></header>
+    <div class="case-pages"><article class="card"><span class="number">01</span><h3>Track profile</h3><p>Track info and audio features: danceability, energy, valence, speechiness, liveness and acousticness.</p></article><article class="card"><span class="number">02</span><h3>Top tracks</h3><p>The top tracks by streams, such as Blinding Lights and Shape of You.</p></article><article class="card"><span class="number">03</span><h3>Timing</h3><p>A calendar heatmap and a release-date histogram.</p></article></div>
+  </section>
+  <section class="block">
+    <header class="heading"><div><div class="kicker">Screenshots</div><h2>The dashboard, <em>in full</em></h2></div><p class="aside"><strong>Click any view</strong>to open it full size.</p></header>
+    <div class="gallery"><figure class="card"><a href="../spotify.jpg" target="_blank" rel="noopener"><img src="../spotify.jpg" alt="Spotify Music Analytics dashboard, view 1 of 1" loading="eager"></a><figcaption><span>View 1 of 1</span><span>Power BI</span></figcaption></figure></div>
+  </section>
+  <section class="block tags">
+    <div><h3>Key KPIs</h3><ul class="chips"><li>Streams</li><li>Avg Streams / Year</li><li>Energy %</li><li>Audio Features</li></ul></div>
+    <div><h3>Skills &amp; techniques</h3><ul class="chips"><li>Custom dark theme</li><li>Calendar heatmap</li><li>Gauge visuals</li><li>Bookmarks / filters</li><li>DAX</li></ul></div>
+  </section>
+  <nav class="case-next block" aria-label="More projects">
+    <a class="card" href="../target-store-sales/"><span>← Previous project</span><strong>Target Store <em>Sales Analytics</em></strong></a>
+    <a class="card" href="../call-centre/"><span>Next project →</span><strong>Call Centre <em>Operations Analytics</em></strong></a>
+  </nav>
+  <footer><p>© 2026 Muhammad Ramadan · All rights reserved</p><a href="../../">Back to portfolio ↑</a></footer>
+</main>
+<script>
+const t=document.querySelector('.menu-toggle'),nav=document.querySelector('#site-nav');
+t.addEventListener('click',()=>{const o=nav.classList.toggle('open');t.setAttribute('aria-expanded',o)});
+
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js');
+
+  // Fade-up reveal, staggered within each group.
+  const groups = ['.heading', '.stats > div', '#work .project', '#education .record', '.skill-line', '.review', '.faqs', '.info', '.contact-form', '.case-pages article', '.gallery figure', '.tags > div', '.case-next a', '.tile'];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; el.classList.add('in'); io.unobserve(el);
+    setTimeout(() => el.classList.remove('rv', 'in'), 1800); // hand transitions back to hover styles
+  }), { rootMargin: '0px 0px -8% 0px' });
+  groups.forEach(sel => document.querySelectorAll(sel).forEach((el, i) => {
+    el.classList.add('rv'); el.style.setProperty('--d', (i % 6) * 0.08 + 's'); io.observe(el);
+  }));
+
+  // Count up the big numbers once they come into view.
+  const ease = t => 1 - Math.pow(2, -10 * t);
+  document.querySelectorAll('.metric').forEach(m => {
+    const node = m.firstChild;
+    const match = node && node.nodeType === 3 && node.textContent.match(/^(\D*)([\d,]*\.?\d+)(.*)$/);
+    if (!match) return;
+    const [, prefix, raw, suffix] = match;
+    const end = +raw.replace(/,/g, ''), places = (raw.split('.')[1] || '').length, commas = raw.includes(',');
+    const fmt = v => prefix + (commas ? v.toLocaleString('en-US', { minimumFractionDigits: places, maximumFractionDigits: places }) : v.toFixed(places)) + suffix;
+    node.textContent = fmt(0);
+    const run = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      run.disconnect();
+      const t0 = performance.now(), dur = 1800;
+      const tick = now => {
+        const p = Math.min(1, (now - t0) / dur);
+        node.textContent = p < 1 ? fmt(end * ease(p)) : prefix + raw + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.6 });
+    run.observe(m);
+  });
+
+  // Experience: each card sticks, and the ones underneath shrink and dim as the next slides over.
+  const cards = [...document.querySelectorAll('#experience .record')];
+  cards.forEach((c, i) => c.style.setProperty('--i', i));
+  const wide = matchMedia('(min-width: 701px)');
+  let queued = false;
+  const update = () => {
+    queued = false;
+    cards.forEach((c, i) => {
+      const next = cards[i + 1];
+      if (!wide.matches || !next) { c.style.transform = ''; c.style.filter = ''; return; }
+      const a = c.getBoundingClientRect(), b = next.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, 1 - (b.top - a.top) / a.height));
+      c.style.transform = `scale(${1 - p * 0.06})`;
+      c.style.filter = `brightness(${1 - p * 0.06})`;
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+})();
+</script>
+</body>
+</html>

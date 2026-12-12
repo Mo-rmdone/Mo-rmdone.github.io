@@ -14,7 +14,7 @@
 <header class="topbar">
   <a class="logo" href="../../">Muhammad <em>Ramadan</em></a>
   <nav id="site-nav" aria-label="Main navigation">
-    <a href="../../#home">Home</a><a href="../../#experience">Experience</a><a href="../../#work" class="current">Work</a><a href="../../#skills">Skills</a><a href="../../#contact">Contact</a>
+    <a href="../../#home">Home</a><a href="../../#experience">Experience</a><a href="../../projects/" class="current">Work</a><a href="../../#skills">Skills</a><a href="../../#contact">Contact</a>
   </nav>
   <div class="top-actions">
     <a class="pill cv" href="../../Muhammad_Ramadan_CV.pdf" download="Muhammad_Ramadan_CV.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></svg> Download CV</a>
@@ -22,7 +22,8 @@
   </div>
 </header>
 <main class="wrap case" id="top">
-  <a class="back" href="../../#work"><span aria-hidden="true">←</span> All projects</a>
+
+  <a class="back" href="../"><span aria-hidden="true">←</span> All projects</a>
   <section class="case-hero" aria-labelledby="case-title">
     <div class="kicker">Customer Support / Operations Analytics</div>
     <h1 id="case-title">Call Centre <em>Operations Analytics</em></h1>
@@ -45,7 +46,7 @@
     <div><h3>Skills &amp; techniques</h3><ul class="chips"><li>KPI cards with sparklines</li><li>Bullet / reference lines</li><li>Donut gauges</li><li>Heatmaps</li><li>Parameter (month selector)</li></ul></div>
   </section>
   <nav class="case-next block" aria-label="More projects">
-    <a class="card" href="../target-store-sales/"><span>← Previous project</span><strong>Target Store <em>Sales Analytics</em></strong></a>
+    <a class="card" href="../spotify-music/"><span>← Previous project</span><strong>Spotify <em>Music Analytics</em></strong></a>
     <a class="card" href="../elearning-engagement/"><span>Next project →</span><strong>E-learning <em>Customer Engagement</em></strong></a>
   </nav>
   <footer><p>© 2026 Muhammad Ramadan · All rights reserved</p><a href="../../">Back to portfolio ↑</a></footer>
@@ -53,13 +54,14 @@
 <script>
 const t=document.querySelector('.menu-toggle'),nav=document.querySelector('#site-nav');
 t.addEventListener('click',()=>{const o=nav.classList.toggle('open');t.setAttribute('aria-expanded',o)});
+
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('js');
 
   // Fade-up reveal, staggered within each group.
-  const groups = ['.heading', '.stats > div', '#work .project', '#education .record', '.skill-line', '.review', '.faqs', '.info', '.contact-form', '.case-pages article', '.gallery figure', '.tags > div', '.case-next a'];
+  const groups = ['.heading', '.stats > div', '#work .project', '#education .record', '.skill-line', '.review', '.faqs', '.info', '.contact-form', '.case-pages article', '.gallery figure', '.tags > div', '.case-next a', '.tile'];
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     const el = e.target; el.classList.add('in'); io.unobserve(el);

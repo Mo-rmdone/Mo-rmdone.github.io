@@ -39,12 +39,15 @@ body{background:
   radial-gradient(ellipse 760px 700px at 100% 4200px,rgba(255,130,0,.10) 0%,transparent 75%),
   radial-gradient(ellipse 700px 640px at 0% 7400px,rgba(255,130,0,.12) 0%,transparent 75%),
   linear-gradient(#fdfdfc 0%,#fbf9f6 45%,#f9f3ec 100%)}
-body:after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:multiply;
+body:after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.09;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation:grain 1.2s steps(4) infinite}
 @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
-.hero:after{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-60px;top:40px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle closest-side,rgba(255,130,0,.20),rgba(255,130,0,.07) 50%,transparent)}
+/* Hero: grainy orange glow rising from the bottom-right corner, like mdx.so. */
+.hero:after{content:"";position:absolute;z-index:-1;inset:-120px -40vw -60px -12vw;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.25 0 0 0 0 0.02 0 0 0 1.5 -0.82'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),radial-gradient(ellipse 65% 75% at 80% 85%,rgba(255,130,0,.78) 0%,rgba(255,150,50,.44) 30%,rgba(255,190,130,.18) 55%,transparent 78%),radial-gradient(ellipse 45% 55% at 8% 10%,rgba(255,170,90,.16),transparent 70%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 85% at 80% 75%,#000 30%,rgba(0,0,0,.35) 65%,transparent 100%);mask-image:radial-gradient(ellipse 70% 85% at 80% 75%,#000 30%,rgba(0,0,0,.35) 65%,transparent 100%)}
+@media(max-width:700px){.hero:after{inset:-80px -30vw -40px -30vw}}
 .pill:hover{filter:none;background:#ff8200;color:#101820}
 .cv:hover{background:#101820;color:#fff}
 .role .role-dot,.socials .pill:hover img{filter:none}
@@ -131,6 +134,32 @@ body:after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;o
   .tags,.case-next{grid-template-columns:1fr}
   .case-next a:last-child{text-align:left;align-items:start}
 }
+
+/* All-projects index. */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.filters button{border:1px solid var(--rule);background:#fdfcfb;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:550;color:var(--text);min-height:44px}
+.filters button span{color:var(--muted);font-weight:400;margin-left:4px}
+.filters button[aria-pressed=true]{background:#101820;border-color:#101820;color:#fff}
+.filters button[aria-pressed=true] span{color:#ffb877}
+.all-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-bottom:80px}
+.tile{position:relative;padding:18px;display:flex;flex-direction:column;gap:22px}
+.tile img{aspect-ratio:16/10;width:100%;object-fit:cover;object-position:top;border-radius:10px}
+.tile-copy{display:flex;flex-direction:column;gap:12px;padding:0 10px 10px}
+.tile h2{font-size:36px;line-height:1;letter-spacing:-.02em}
+.tile h2 em{display:block}
+.tile h2 a:after{content:"";position:absolute;inset:0;border-radius:17px}
+.tile p{color:var(--muted)}
+.tile .round{position:absolute;top:30px;right:30px;background:#fdfcfb}
+.work-more{display:flex;justify-content:center;margin-top:36px}
+@media (prefers-reduced-motion:no-preference){
+  .tile img{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  .tile:hover{translate:0 -4px;border-color:rgba(255,130,0,.4)}
+  .tile:hover img{transform:scale(1.02)}
+  .tile:hover .round{background:#ff8200;border-color:#ff8200;color:#101820;transform:rotate(45deg) scale(1.12)}
+  .tile .round{transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+}
+@media(max-width:700px){.all-grid{grid-template-columns:1fr}.tile h2{font-size:30px}.tile .round{top:26px;right:26px}}
+#all-title em{display:inline}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("js")</script>
 </head>
@@ -198,7 +227,7 @@ body:after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;o
   </section>
 
   <section class="block" id="work">
-    <header class="heading"><div><div class="kicker">Projects</div><h2>Selected work, <em>question first,</em><br>dashboard second.</h2></div><p class="aside"><strong>4 projects</strong>in Power BI and Tableau<br> built on public datasets.</p></header>
+    <header class="heading"><div><div class="kicker">Projects</div><h2>Selected work, <em>question first,</em><br>dashboard second.</h2></div><p class="aside"><strong>10 projects</strong>in Power BI and Tableau<br> built on public datasets.</p></header>
     <div class="stack">
       <article class="card project">
         <span class="number">01</span>
@@ -225,6 +254,7 @@ body:after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;o
         <a class="round" href="projects/elearning-engagement/" aria-label="Open the E-learning case study">↗</a>
       </article>
     </div>
+    <p class="work-more"><a class="pill" href="projects/">See all 10 projects <span aria-hidden="true">→</span></a></p>
   </section>
 
   <section class="block" id="education">
@@ -577,7 +607,7 @@ $('.contact-form').addEventListener('submit', function(e){
   document.documentElement.classList.add('js');
 
   // Fade-up reveal, staggered within each group.
-  const groups = ['.heading', '.stats > div', '#work .project', '#education .record', '.skill-line', '.review', '.faqs', '.info', '.contact-form', '.case-pages article', '.gallery figure', '.tags > div', '.case-next a'];
+  const groups = ['.heading', '.stats > div', '#work .project', '#education .record', '.skill-line', '.review', '.faqs', '.info', '.contact-form', '.case-pages article', '.gallery figure', '.tags > div', '.case-next a', '.tile'];
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     const el = e.target; el.classList.add('in'); io.unobserve(el);
