@@ -187,6 +187,9 @@ body:after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;o
 .cert-type{margin-top:auto;align-self:flex-start;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,130,0,.45);color:#b84f00;border-radius:999px;padding:6px 11px}
 @media (prefers-reduced-motion:no-preference){.cert{transition:translate .4s cubic-bezier(.2,.8,.2,1),border-color .3s}.cert:hover{translate:0 -4px;border-color:rgba(255,130,0,.45)}}
 @media(max-width:700px){.cert h3{font-size:24px}.cert{min-height:250px}}
+.cert-tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.cert-tags .cert-type{margin-top:0}
+.cert-type.ms{border-color:rgba(16,24,32,.25);color:var(--ink)}
 </style>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("js")</script>
 </head>
@@ -330,7 +333,7 @@ body:after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;o
     <div class="review-track" tabindex="0" aria-label="Certifications. Scroll horizontally for more.">
       <article class="card review cert"><div class="cert-top"><img src="certs/datacamp.ico" alt="DataCamp logo" class="cert-logo" width="48" height="48" loading="lazy"><div><strong>DataCamp</strong><span>May 2026</span></div></div><h3>Data Engineer in Python</h3><p>42-hour career track covering pipelines, ETL and data modeling.</p><span class="cert-type">Career Track</span></article>
       <article class="card review cert"><div class="cert-top"><img src="certs/anthropic.png" alt="Anthropic logo" class="cert-logo" width="48" height="48" loading="lazy"><div><strong>Anthropic</strong><span>Apr 2026</span></div></div><h3>Claude 101</h3><p>Working with Claude for analysis and repeatable workflows.</p></article>
-      <article class="card review cert"><div class="cert-top"><img src="certs/datacamp.ico" alt="DataCamp logo" class="cert-logo" width="48" height="48" loading="lazy"><div><strong>DataCamp</strong><span>Jun 2025</span></div></div><h3>Data Analyst in Power BI</h3><p>50-hour career track on modeling, DAX and report design.</p><span class="cert-type">Career Track</span></article>
+      <article class="card review cert"><div class="cert-top"><img src="certs/datacamp.ico" alt="DataCamp logo" class="cert-logo" width="48" height="48" loading="lazy"><div><strong>DataCamp</strong><span>Jun 2025</span></div></div><h3>Data Analyst in Power BI</h3><p>50-hour career track on modeling, DAX and report design, co-created with Microsoft to prepare for the PL-300 Power BI Data Analyst exam.</p><span class="cert-tags"><span class="cert-type">Career Track</span><span class="cert-type ms">Microsoft partner · PL-300 prep</span></span></article>
       <article class="card review cert"><div class="cert-top"><img src="certs/maven.png" alt="Maven Analytics logo" class="cert-logo" width="48" height="48" loading="lazy"><div><strong>Maven Analytics</strong><span>Oct 2024</span></div></div><h3>Business Intelligence Analyst</h3><p>85-hour path across Excel, SQL, Power BI and Tableau.</p><span class="cert-type">Learning Path</span></article>
       <article class="card review cert"><div class="cert-top"><img src="certs/365.png" alt="365 Data Science logo" class="cert-logo" width="48" height="48" loading="lazy"><div><strong>365 Data Science</strong><span>Nov 2023</span></div></div><h3>Customer Engagement Analysis with SQL and Tableau</h3></article>
       <article class="card review cert"><div class="cert-top"><img src="certs/iti.ico" alt="ITI Platform logo" class="cert-logo" width="48" height="48" loading="lazy"><div><strong>ITI Platform</strong><span>Aug 2023</span></div></div><h3>Database Fundamentals</h3></article>

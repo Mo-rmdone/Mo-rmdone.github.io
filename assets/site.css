@@ -184,3 +184,6 @@ body:after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;o
 .cert-type{margin-top:auto;align-self:flex-start;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,130,0,.45);color:#b84f00;border-radius:999px;padding:6px 11px}
 @media (prefers-reduced-motion:no-preference){.cert{transition:translate .4s cubic-bezier(.2,.8,.2,1),border-color .3s}.cert:hover{translate:0 -4px;border-color:rgba(255,130,0,.45)}}
 @media(max-width:700px){.cert h3{font-size:24px}.cert{min-height:250px}}
+.cert-tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.cert-tags .cert-type{margin-top:0}
+.cert-type.ms{border-color:rgba(16,24,32,.25);color:var(--ink)}
