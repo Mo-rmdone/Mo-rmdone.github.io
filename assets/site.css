@@ -200,3 +200,17 @@ body:after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;o
 
 /* White arrows on orange circles. */
 .project:hover .round,.tile:hover .round,.faqs details[open] .round{color:#fff}
+
+/* Rolling-letter button (as on mdx.so): letters roll up, the pill tightens, the arrow is replaced. */
+.pill.roll,.pill.roll:hover{background:none;color:#fff;filter:none;position:relative;isolation:isolate;gap:12px;padding:15px 26px;min-height:52px}
+.roll-bg{position:absolute;inset:0;z-index:-1;border-radius:999px;background:#101820;box-shadow:0 10px 30px -10px rgba(16,24,32,.45),0 0 0 1px rgba(16,24,32,.06)}
+.roll-text{display:flex;overflow:hidden;line-height:1.3;letter-spacing:.02em}
+.roll-text span{display:inline-block;white-space:pre;text-shadow:0 1.3em currentColor}
+.roll-arrow{width:18px;height:18px;flex:none;overflow:hidden;display:grid;place-items:center}
+.roll-arrow svg{width:18px;height:12px;filter:drop-shadow(-18px 18px 0 #ff8200)}
+@media (prefers-reduced-motion:no-preference){
+  .roll-bg,.roll-text span,.roll-arrow svg{transition:transform .6s cubic-bezier(.625,.05,0,1)}
+  .roll:hover .roll-bg,.roll:focus-visible .roll-bg{transform:scale(.95)}
+  .roll:hover .roll-text span,.roll:focus-visible .roll-text span{transform:translateY(-1.3em)}
+  .roll:hover .roll-arrow svg,.roll:focus-visible .roll-arrow svg{transform:translate(18px,-18px)}
+}
