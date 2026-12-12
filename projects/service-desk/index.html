@@ -161,6 +161,24 @@ t.addEventListener('click',()=>{const o=nav.classList.toggle('open');t.setAttrib
     el.classList.add('roll');
   });
 })();
+// Cursor-following glow on cards (mouse and pen only).
+(() => {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || !window.CSS || !CSS.registerProperty && !CSS.supports('background', 'radial-gradient(red,blue)')) return;
+  const fade = (el, to) => {
+    const from = parseFloat(getComputedStyle(el).getPropertyValue('--glow')) || 0;
+    el._glow && el._glow.cancel();
+    el._glow = el.animate([{ '--glow': from }, { '--glow': to }], { duration: to ? 350 : 500, easing: 'ease-out', fill: 'forwards' });
+  };
+  document.querySelectorAll('.card, .tile, .skill, .case-pages article').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+    el.addEventListener('pointerenter', () => fade(el, 1));
+    el.addEventListener('pointerleave', () => fade(el, 0));
+  });
+})();
 </script>
 </body>
 </html>
